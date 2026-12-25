@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sejati Coffee and Space, kafe di Jl. Ukong Sutaatmaja, Subang</title>
+<meta name="description" content="Kafe dengan halaman teduh di Jl. Ukong Sutaatmaja, Subang. Lihat menu kopi, minuman, dan makanan, lalu siapkan catatan pesanan sebelum ke kasir.">
+<meta name="theme-color" content="#015332">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="lompat" href="#menu">Langsung ke menu</a>
+
+<svg width="0" height="0" class="simpan" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 65 70"><path d="M0 0H65V23H34L65 42.5V70L12 38C4 33 0 26 0 18ZM0 46H23.5V70H0Z"/></symbol>
+  <symbol id="rek" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm0 4.2c.9 4.6 3.200 6.900 7.800 7.800-4.600.9-6.900 3.200-7.800 7.800-.9-4.600-3.200-6.900-7.800-7.800 4.600-.9 6.900-3.200 7.800-7.800Z"/></symbol>
+</svg>
+
+<header class="atas">
+  <a class="atas__merek" href="#perjalanan" aria-label="Sejati Coffee and Space, ke awal halaman">
+    <svg class="atas__logo" aria-hidden="true"><use href="#logo"/></svg>
+    <span class="atas__nama"><b>SEJATI</b><span>coffee and space</span></span>
+  </a>
+  <nav class="atas__nav" id="navigasi" aria-label="Utama">
+    <a href="#menu">Menu</a>
+    <a href="#andalan">Andalan</a>
+    <a href="#tempat">Tempat</a>
+    <a href="#kunjungi">Kunjungi</a>
+  </nav>
+  <button class="atas__catatan" type="button" data-buka-catatan>Pesanan <span class="hitung" data-hitung>0</span></button>
+  <button class="atas__tombol" type="button" aria-expanded="false" aria-controls="navigasi">Navigasi</button>
+</header>
+
+<main>
+  <section class="jalan" id="perjalanan" aria-label="Perjalanan dari jalan sampai meja bar">
+    <div class="jalan__layar">
+      <picture class="jalan__poster">
+        <source media="(max-aspect-ratio: 1/1)" srcset="assets/adegan/poster-tegak.webp" width="780" height="1690">
+        <img src="assets/adegan/poster.webp" width="1600" height="900" alt="Tampak depan Sejati dari jalan: pohon besar berpakis di depan tembok beton, dengan gerbang menuju halaman." fetchpriority="high">
+      </picture>
+      <canvas class="jalan__kanvas" aria-hidden="true"></canvas>
+
+      <div class="jalan__isi">
+        <div class="papan papan--1" data-adegan="1">
+          <h1>Sejati, kopi dan halaman teduh di Subang</h1>
+          <p>Gerbangnya di samping pohon besar, Jl. Ukong Sutaatmaja.</p>
+          <div class="papan__aksi">
+            <button class="tombol tombol--putih" type="button" data-ke="2">Masuk ke halaman</button>
+            <a class="tombol tombol--garis" href="#menu">Lihat menu</a>
+          </div>
+        </div>
+
+        <div class="papan papan--2" data-adegan="2">
+          <h2>Duduk di halaman, di bawah pohon</h2>
+          <p>Mejanya ada di atas kerikil dan di area beratap di samping jalan setapak. Lampu temboknya menyala setelah gelap.</p>
+        </div>
+
+        <div class="papan papan--3" data-adegan="3">
+          <h2>Pesannya di dalam</h2>
+        </div>
+
+        <div class="tiket" data-adegan="4">
+          <h2>Mau pesan apa?</h2>
+          <p>Catat dulu di sini, lalu tunjukkan ke kasir.</p>
+          <ul class="tiket__daftar" data-cepat></ul>
+          <div class="tiket__aksi">
+            <a class="tombol tombol--hijau" href="#menu">Lihat semua menu</a>
+            <button class="tombol tombol--garis-hijau" type="button" data-buka-catatan>Pesanan <span class="hitung" data-hitung>0</span></button>
+          </div>
+        </div>
+
+        <ol class="denah" aria-label="Pindah adegan">
+          <li><button type="button" data-ke="1">Jalan</button></li>
+          <li><button type="button" data-ke="2">Halaman</button></li>
+          <li><button type="button" data-ke="4">Meja bar</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="judul-menu">
+    <div class="menu__kepala">
+      <div class="menu__judul">
+        <h2 id="judul-menu">Menu</h2>
+        <p>Ketuk nama menu untuk mencatatnya. Tanda <svg class="rek" role="img" aria-label="bintang"><use href="#rek"/></svg> berarti rekomendasi Sejati.</p>
+      </div>
+      <div class="menu__alat">
+        <div class="cari">
+          <label for="cari">Cari menu</label>
+          <input id="cari" type="search" autocomplete="off" placeholder="Contoh: latte">
+        </div>
+        <button class="saring" type="button" aria-pressed="false" data-rek>
+          <svg class="rek" aria-hidden="true"><use href="#rek"/></svg>Rekomendasi saja
+        </button>
+        <div class="sisi" role="group" aria-label="Jenis menu">
+          <button type="button" aria-pressed="true" data-sisi="minum">Minuman</button>
+          <button type="button" aria-pressed="false" data-sisi="makan">Makanan</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu__papan" data-tampil="minum">
+      <div class="menu__sisi menu__sisi--minum"><h3 class="menu__sisi-nama">Minuman</h3><div class="menu__kolom" data-papan="minum"></div></div>
+      <div class="menu__sisi menu__sisi--makan"><h3 class="menu__sisi-nama">Makanan</h3><div class="menu__kolom" data-papan="makan"></div></div>
+      <div class="kosong" data-kosong hidden><p></p><button class="tombol tombol--hijau" type="button" data-hapus-cari>Tampilkan semua menu</button></div>
+    </div>
+    <p class="menu__harga">Harga terbaru ada di kasir. Sebagai gambaran, 17 pengunjung di Google Maps melaporkan Rp 25.000 sampai Rp 50.000 per orang.</p>
+    <p class="simpan" role="status" data-status></p>
+  </section>
+
+  <section class="andalan" id="andalan" aria-labelledby="judul-andalan">
+    <div class="andalan__lekat">
+      <figure class="andalan__gelas">
+        <div class="andalan__tumpuk" data-gelas></div>
+        <figcaption>Ilustrasi. Foto menu asli menyusul.</figcaption>
+      </figure>
+      <div class="andalan__teks">
+        <h2 id="judul-andalan">Signature coffee</h2>
+        <ul class="andalan__daftar" data-andalan></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="nama" aria-labelledby="judul-nama">
+    <p class="nama__jalan" aria-hidden="true"><span data-geser="-1">Ukong</span><span data-geser="1">Sutaatmaja</span></p>
+    <div class="nama__isi">
+      <h2 id="judul-nama">Tiga menu memakai nama jalan ini</h2>
+      <p>Sejati ada di Jl. Ukong Sutaatmaja. Nama jalannya ikut masuk ke papan menu.</p>
+      <ul class="nama__daftar" data-nama></ul>
+    </div>
+  </section>
+
+  <section class="tempat" id="tempat" aria-labelledby="judul-tempat">
+    <h2 id="judul-tempat">Tempatnya</h2>
+    <figure class="foto foto--malam">
+      <div class="foto__bingkai"><img src="assets/foto/halaman-malam.webp" width="1230" height="631" alt="Halaman Sejati pada malam hari: pintu kaca hitam, pohon di tengah, lampu tembok, dan meja di atas kerikil." loading="lazy" data-dalam></div>
+      <figcaption>Halaman setelah gelap, dengan pintu kaca menuju meja bar.</figcaption>
+    </figure>
+    <figure class="foto foto--siang">
+      <div class="foto__bingkai"><img src="assets/foto/halaman-siang.webp" width="683" height="700" alt="Halaman Sejati pada siang hari: kursi hitam berlubang, pohon bertingkat, dan papan hijau berlogo Sejati." loading="lazy" data-dalam></div>
+      <figcaption>Halaman yang sama waktu siang.</figcaption>
+    </figure>
+    <figure class="foto foto--bar">
+      <div class="foto__bingkai"><img src="assets/foto/bar.webp" width="614" height="763" alt="Meja bar Sejati: panel hijau menyala, penggiling kopi, botol sirup, dan alat seduh V60." loading="lazy" data-dalam></div>
+      <figcaption>Meja bar, tempat memesan.</figcaption>
+    </figure>
+  </section>
+
+  <section class="kunjungi" id="kunjungi" aria-labelledby="judul-kunjungi">
+    <div class="kunjungi__info">
+      <h2 id="judul-kunjungi">Datang ke Sejati</h2>
+      <dl>
+        <div><dt>Alamat</dt><dd data-alamat>Jl. Ukong Sutaatmaja No.10-37, Karanganyar, Kec. Subang, Kabupaten Subang, Jawa Barat 41211</dd></div>
+        <div><dt>Jam</dt><dd>Tutup pukul 21.00. Jam buka hari ini ada di Google Maps.</dd></div>
+        <div><dt>Patokan</dt><dd>Pohon besar berpakis di tepi jalan, tepat di samping gerbang.</dd></div>
+      </dl>
+      <div class="kunjungi__aksi">
+        <a class="tombol tombol--hijau" href="https://www.google.com/maps/search/?api=1&amp;query=6P59CQR7%2B9J" target="_blank" rel="noopener">Buka di Google Maps</a>
+        <button class="tombol tombol--garis-hijau" type="button" data-salin>Salin alamat</button>
+      </div>
+    </div>
+    <iframe class="kunjungi__peta" title="Peta lokasi Sejati di Subang" src="https://www.google.com/maps?q=6P59CQR7%2B9J&amp;z=17&amp;hl=id&amp;output=embed" width="800" height="600" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+</main>
+
+<footer class="kaki">
+  <p class="kaki__nama" aria-hidden="true">SEJATI</p>
+  <img class="kaki__pohon kaki__pohon--1" src="assets/adegan/pohon-halaman.webp" width="1040" height="1200" alt="" loading="lazy" data-laju=".06">
+  <img class="kaki__pohon kaki__pohon--2" src="assets/adegan/pohon-halaman-2.webp" width="900" height="1200" alt="" loading="lazy" data-laju=".12">
+  <div class="kaki__bawah">
+    <p>Sejati Coffee and Space, Subang</p>
+    <a href="#menu">Menu</a>
+    <a href="#kunjungi">Alamat dan jam</a>
+    <a href="#perjalanan">Kembali ke jalan</a>
+  </div>
+</footer>
+
+<dialog class="catatan" id="catatan" aria-labelledby="judul-catatan">
+  <div class="catatan__kepala">
+    <h2 id="judul-catatan">Pesanan saya</h2>
+    <button class="catatan__tutup" type="button" data-tutup-catatan>Tutup</button>
+  </div>
+  <div class="catatan__isi" data-isi></div>
+  <p class="catatan__info">Catatan ini hanya tersimpan di perangkat Anda dan tidak terkirim ke kafe. Tunjukkan ke kasir saat memesan.</p>
+  <div class="catatan__aksi">
+    <button class="tombol tombol--hijau" type="button" data-salin-catatan>Salin catatan</button>
+    <button class="tombol tombol--garis-hijau" type="button" data-kosongkan>Kosongkan</button>
+  </div>
+</dialog>
+
+<noscript><p class="tanpa-js">Menu lengkap membutuhkan JavaScript. Aktifkan JavaScript di peramban Anda untuk melihatnya.</p></noscript>
+<script src="js/data.js" defer></script>
+<script src="js/dunia.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
